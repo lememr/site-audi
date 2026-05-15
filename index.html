@@ -1,23 +1,47 @@
+<!-- Declara o tipo de documento como HTML5 -->
 <!DOCTYPE html>
+<!-- Define o idioma da página como Português do Brasil, essencial para acessibilidade e SEO -->
 <html lang="pt-BR">
 <head>
+  <!-- Meta charset UTF-8 garante suporte a caracteres especiais (acentos, cedilha etc.) -->
   <meta charset="UTF-8">
+  <!-- viewport responsiva: largura = largura do dispositivo, escala inicial = 1.0 (sem zoom) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Título que aparece na aba do navegador e nos resultados de busca -->
   <title>Audi — Avante</title>
+  <!-- Link para a folha de estilos externa que define todo o design do site -->
   <link rel="stylesheet" href="css/style.css">
 </head>
+<!-- Corpo do documento: aqui fica todo o conteúdo visível da página -->
 <body>
+
+  <!--
+    =========================================
+    HERO / CABEÇALHO PRINCIPAL
+    =========================================
+    Contém a navegação fixa, o título principal, subtítulo
+    e os anéis decorativos animados (referência aos 4 anéis Audi).
+  -->
   <header class="hero">
+    <!-- Barra de navegação fixa no topo da página -->
     <nav class="nav">
+      <!-- Logo da marca composta por SVG + texto -->
       <div class="logo" aria-label="Audi">
+        <!--
+          SVG inline do logotipo Audi: 3 círculos visíveis brancos
+          com stroke, simbolizando os anéis da marca.
+          O 4º círculo é invisível (stroke-width="0"), mantendo a estrutura.
+        -->
         <svg viewBox="0 0 120 40" width="100" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="20" cy="20" r="14" stroke="#fff" stroke-width="3"/>
           <circle cx="52" cy="20" r="14" stroke="#fff" stroke-width="3"/>
           <circle cx="84" cy="20" r="14" stroke="#fff" stroke-width="3"/>
           <circle cx="20" cy="20" r="14" stroke="#000" stroke-width="0" fill="none" stroke-opacity="0"/>
         </svg>
+        <!-- Texto "AUDI" ao lado do SVG -->
         <span class="logo-text">AUDI</span>
       </div>
+      <!-- Lista de links de navegação âncora para as seções da página -->
       <ul class="nav-links">
         <li><a href="#modelos">Modelos</a></li>
         <li><a href="#inovacao">Inovação</a></li>
@@ -25,11 +49,23 @@
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
+
+    <!-- Conteúdo central do hero: título, parágrafo e botão de ação -->
     <div class="hero-content">
+      <!-- Título principal da landing page com tipografia grande e impactante -->
       <h1>Avante.</h1>
+      <!-- Subtítulo com descrição do posicionamento da marca -->
       <p>Tecnologia, design e performance em perfeita harmonia.</p>
+      <!-- CTA (Call-to-Action): botão que leva o usuário à seção Modelos -->
       <a href="#modelos" class="cta">Conheça os modelos</a>
     </div>
+
+    <!--
+      Elementos visuais decorativos do hero: 3 anéis circulares
+      que giram continuamente via CSS @keyframes, criando
+      uma referência visual aos 4 anéis da Audi.
+      aria-hidden="true" esconde dos leitores de tela (decoração pura).
+    -->
     <div class="hero-visual" aria-hidden="true">
       <div class="ring ring-1"></div>
       <div class="ring ring-2"></div>
@@ -37,27 +73,43 @@
     </div>
   </header>
 
+  <!--
+    =========================================
+    SEÇÃO MODELOS EM DESTAQUE
+    =========================================
+    Apresenta 4 cards com os principais modelos da linha Audi:
+    A4 Sedan, Q5, R8 e e-tron GT.
+    Cada card possui imagem (gradiente CSS), título, descrição e tag.
+  -->
   <section id="modelos" class="models">
+    <!-- Título da seção -->
     <h2>Modelos em Destaque</h2>
+    <!-- Container dos cards usando grid layout (definido no CSS) -->
     <div class="cards">
+      <!-- Card 1: Audi A4 Sedan -->
       <article class="card">
+        <!-- Imagem do card criada via gradiente CSS (sem asset externo) -->
         <div class="card-img sedan" aria-hidden="true"></div>
         <h3>Audi A4 Sedan</h3>
         <p>Elegância e dinamismo para o dia a dia. Motor turbo eficiente, interior refinado e tecnologia de assistência ao motorista.</p>
+        <!-- Tag identificadora da categoria do veículo -->
         <span class="tag">Sedan</span>
       </article>
+      <!-- Card 2: Audi Q5 -->
       <article class="card">
         <div class="card-img suv" aria-hidden="true"></div>
         <h3>Audi Q5</h3>
         <p>O SUV que une versatilidade e luxo. Tração quattro, espaço interior generoso e conectividade de ponta.</p>
         <span class="tag">SUV</span>
       </article>
+      <!-- Card 3: Audi R8 Coupé -->
       <article class="card">
         <div class="card-img sport" aria-hidden="true"></div>
         <h3>Audi R8 Coupé</h3>
         <p>Pura emoção sobre rodas. Motor V10, carroceria em fibra de carbono e herança das pistas de corrida.</p>
         <span class="tag">Esportivo</span>
       </article>
+      <!-- Card 4: Audi e-tron GT -->
       <article class="card">
         <div class="card-img electric" aria-hidden="true"></div>
         <h3>Audi e-tron GT</h3>
@@ -67,59 +119,102 @@
     </div>
   </section>
 
+  <!--
+    =========================================
+    SEÇÃO INOVAÇÃO AUDI
+    =========================================
+    Layout em duas colunas: texto + ícones à esquerda,
+    anéis animados decorativos à direita.
+    Destaca tecnologias chave: Quattro, MMI e performance elétrica.
+  -->
   <section id="inovacao" class="innovation">
     <div class="innovation-content">
       <h2>Inovação Audi</h2>
       <p>Do farol a laser até a condução autônoma de nível 3, a Audi redefine o que é possível na estrada. Cada detalhe é pensado para elevar sua experiência de condução.</p>
+      <!-- Lista de features com ícones SVG inline -->
       <ul class="features">
         <li>
+          <!-- Ícone SVG: roda/engrenagem simbolizando tração integral Quattro -->
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v6m0 6v6m4.22-13.22l-4.24 4.24m-4.24 4.24l4.24 4.24M23 12h-6m-6 0H1m18.22 4.22l-4.24-4.24m-4.24-4.24l-4.24 4.24"/></svg>
           <span>Quattro all-wheel drive</span>
         </li>
         <li>
+          <!-- Ícone SVG: tela/touchscreen representando o sistema MMI -->
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M6 14h.01"/></svg>
           <span>MMI Touch Response</span>
         </li>
         <li>
+          <!-- Ícone SVG: raio/flash simbolizando performance elétrica/híbrida -->
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           <span>Performance híbrida e elétrica</span>
         </li>
       </ul>
     </div>
+    <!-- Elemento visual decorativo: dois anéis girando em velocidades diferentes -->
     <div class="innovation-visual" aria-hidden="true">
       <div class="tech-ring"></div>
       <div class="tech-ring delay"></div>
     </div>
   </section>
 
+  <!--
+    =========================================
+    SEÇÃO HERITAGE MOTORSPORT
+    =========================================
+    Duas colunas invertidas (visual à esquerda, conteúdo à direita).
+    Fala sobre o DNA de competição e herança das pistas.
+  -->
   <section id="esportividade" class="motorsport">
+    <!-- Bloco visual decorativo com gradiente vermelho-escuro e efeito radial -->
     <div class="motorsport-visual" aria-hidden="true">
       <div class="track"></div>
     </div>
     <div class="motorsport-content">
       <h2>Heritage Motorsport</h2>
       <p>Da vitória no Grupo B às conquistas no DTM e Le Mans, a DNA de competição pulsa em cada Audi. A engenharia de pista inspira cada carro de rua.</p>
+      <!-- CTA no estilo outline (transparente com borda), alternativa visual ao CTA principal -->
       <a href="#" class="cta outline">Explore a história</a>
     </div>
   </section>
 
+  <!--
+    =========================================
+    RODAPÉ / FOOTER
+    =========================================
+    Contém logo reduzido, slogan oficial ("Vorsprung durch Technik"),
+    links úteis fictícios e aviso de site demonstrativo.
+    É o final da página e não possui navegação ativa real.
+  -->
   <footer id="contato" class="footer">
     <div class="footer-brand">
+      <!-- Logo Audi em tamanho menor para o rodapé -->
       <svg viewBox="0 0 120 40" width="80" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="20" cy="20" r="14" stroke="#fff" stroke-width="3"/>
         <circle cx="52" cy="20" r="14" stroke="#fff" stroke-width="3"/>
         <circle cx="84" cy="20" r="14" stroke="#fff" stroke-width="3"/>
       </svg>
+      <!-- Slogan oficial da marca em alemão -->
       <p>Vorsprung durch Technik</p>
     </div>
+    <!-- Links fictícios para demonstração -->
     <div class="footer-links">
       <a href="#">Concessionárias</a>
       <a href="#">Agende um Test Drive</a>
       <a href="#">Fale Conosco</a>
     </div>
+    <!-- Aviso de direitos autorais e natureza demonstrativa do site -->
     <p class="copy">© 2026 Audi do Brasil. Site demonstrativo.</p>
   </footer>
 
+  <!--
+    =========================================
+    SCRIPTS
+    =========================================
+    Carrega o arquivo JavaScript responsável pela interatividade:
+    - Efeito de scroll na navbar (fica mais escura ao descer a página).
+    Arquivo é carregado no final do body para não bloquear o
+    carregamento do HTML e do CSS (melhor performance).
+  -->
   <script src="js/main.js"></script>
 </body>
 </html>
